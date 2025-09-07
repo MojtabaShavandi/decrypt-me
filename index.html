@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش تلگرام – تم اسکورپیون</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #00ff99;
+    font-family: 'Fira Code', monospace;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  /* Matrix effect canvas */
+  #matrixCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+  }
+
+  /* کارت بلر شده وسط صفحه */
+  #gameContainer {
+    backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.65);
+    border: 2px solid #00ff99;
+    border-radius: 15px;
+    padding: 35px 45px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 0 25px #00ff99, 0 0 40px #00ffaa;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 25px #00ff99, 0 0 40px #00ffaa; }
+    100% { box-shadow: 0 0 35px #00ff99, 0 0 60px #00ffaa; }
+  }
+
+  h1 {
+    font-size: 2em;
+    background: linear-gradient(90deg, #00ff99, #00ffaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 5px #00ff99, 0 0 15px #00ffaa;
+    margin-bottom: 25px;
+  }
+
+  input {
+    padding: 12px;
+    margin: 12px 0;
+    background: #111;
+    color: #00ff99;
+    border: 1px solid #00ff99;
+    font-family: 'Fira Code', monospace;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #00ff99;
+    width: 80%;
+  }
+
+  button {
+    padding: 12px 25px;
+    background: #111;
+    color: #00ff99;
+    border: 1px solid #00ff99;
+    cursor: pointer;
+    font-family: 'Fira Code', monospace;
+    font-size: 16px;
+    border-radius: 5px;
+    box-shadow: 0 0 12px #00ff99;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    box-shadow: 0 0 25px #00ff99, 0 0 40px #00ffaa;
+    transform: scale(1.05);
+  }
+
+  .hidden { display: none; }
+
+  p {
+    font-size: 1em;
+    margin: 10px 0;
+  }
+
+  a {
+    color: #00ff99;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+</style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div id="gameContainer">
+  <h1>چالش تلگرام – تم اسکورپیون 🖥️</h1>
+
+  <div id="step1">
+    <p>مرحله 1: حروف درست اسم من را پیدا کن:</p>
+    <p><strong>4D 6F 6A 74 61 62 61</strong></p>
+    <input type="text" id="input1" placeholder="پاسخ مرحله 1">
+    <button onclick="checkStep1()">ثبت</button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <p>مرحله 2: کلمه مخفی را پیدا کن:</p>
+    <p><strong>.-- .- .-.. - . .-.</strong></p>
+    <input type="text" id="input2" placeholder="پاسخ مرحله 2">
+    <button onclick="checkStep2()">ثبت</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <h2>🎉 تبریک! 🎉</h2>
+    <p>
+      سلام من مجتبی شوندی هستم نابغه کامپیوتر<br>
+      اگر تونستی به این جمله دست پیدا کنی<br>
+      پس میتونی پتانسیل ارتباط گیری با من رو داشته باشی
+    </p>
+    <p>Telegram: <a href="https://t.me/Mr_Mojtaba_shavandi" target="_blank">t.me/Mr_Mojtaba_shavandi</a></p>
+    <p>Mail: <a href="mailto:Mr.Mojtaba.Shavandi@Proton.me" target="_blank">Mail:Mr.Mojtaba.Shavandi@Proton.me</a></p>
+  </div>
+</div>
+
+<script>
+// Step logic
+function checkStep1() {
+  const answer = document.getElementById('input1').value.trim();
+  if(answer.toLowerCase() === "mojtaba") {
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+  } else {
+    alert("جواب اشتباهه! دوباره تلاش کن 😏");
+  }
+}
+
+function checkStep2() {
+  const answer = document.getElementById('input2').value.trim();
+  if(answer.toLowerCase() === "walter") {
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+  } else {
+    alert("جواب اشتباهه! دوباره تلاش کن 😏");
+  }
+}
+
+// Matrix effect
+const canvas = document.getElementById("matrixCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()*&^%";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for(let x=0; x<columns; x++) {
+  drops[x] = Math.random()*canvas.height;
+}
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#00ff99";
+  ctx.font = fontSize + "px monospace";
+
+  for(let i=0; i<drops.length; i++) {
+    const text = letters.charAt(Math.floor(Math.random()*letters.length));
+    ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+    if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  }
+  requestAnimationFrame(drawMatrix);
+}
+
+drawMatrix();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
